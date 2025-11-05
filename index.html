@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>The Fifth House — A quiet space to be heard</title>
+  <meta name="description" content="The Fifth House — 5 private astrology listening slots weekly. ₹199. A quiet space to be heard." />
+
+  <style>
+    :root{
+      --bg:#0b0c15; --muted:#9aa0a6; --accent:#cfae6e; --card:#0f1117; --glass: rgba(255,255,255,0.03);
+      --radius:12px;
+    }
+    body{margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,Arial;color:#e9eef6;
+         background:linear-gradient(180deg,#07070a 0%,var(--bg) 100%);
+         -webkit-font-smoothing:antialiased}
+    .wrap{max-width:1000px;margin:auto;padding:18px}
+    header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+    .brand{display:flex;align-items:center;gap:10px}
+    .logo{width:48px;height:48px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#b88f50);
+          display:flex;align-items:center;justify-content:center;font-weight:700;color:#081018}
+    h1{margin:0;font-family:'Playfair Display',serif;font-size:22px}
+    .hero{margin-top:24px;background:rgba(255,255,255,0.02);padding:24px;border-radius:var(--radius);
+          box-shadow:0 6px 24px rgba(2,6,23,0.5)}
+    .btn{background:var(--accent);color:#081018;border:none;padding:12px 16px;border-radius:10px;
+         font-weight:600;cursor:pointer;text-decoration:none}
+    .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+    .muted{color:var(--muted);font-size:14px}
+    section{margin-top:30px}
+    footer{margin-top:34px;padding:16px;text-align:center;color:var(--muted)}
+    input,textarea{padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.1);
+                   background:transparent;color:#e9eef6;width:100%}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">V</div>
+        <div>
+          <h1>The Fifth House</h1>
+          <div style="font-size:12px;color:#9aa0a6">A quiet space to be heard</div>
+        </div>
+      </div>
+      <nav style="font-size:13px;color:#9aa0a6">
+        <a href="#book" style="color:#9aa0a6;text-decoration:none;margin-right:12px">Book</a>
+        <a href="#about" style="color:#9aa0a6;text-decoration:none;margin-right:12px">About</a>
+        <a href="#contact" style="color:#9aa0a6;text-decoration:none">Contact</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <h2 style="font-family:'Playfair Display',serif;margin-top:0">A quiet place to be heard</h2>
+      <p>The Fifth House blends a short chart read with patient listening. No predictions, no judgment — just a short space to say what you need. Sessions are 30 minutes, delivered via Google Meet.</p>
+      <div style="margin-top:14px">
+        <a class="btn" href="#book">Book a ₹199 Slot</a>
+        <a class="btn ghost" href="#about">About</a>
+      </div>
+    </section>
+
+    <section id="book">
+      <h3>Book a Session — ₹199</h3>
+      <ol class="muted">
+        <li>Pay ₹199 using the Pay button.</li>
+        <li>Copy your Razorpay Transaction ID.</li>
+        <li>Book a slot below and paste your TXN ID in the form.</li>
+      </ol>
+      <p class="muted">Only five slots open each week.</p>
+      <div style="margin-top:10px">
+        <a class="btn" href="RAZORPAY_LINK" target="_blank">Pay ₹199</a>
+      </div>
+
+      <div style="margin-top:18px">
+        <h4>Calendar</h4>
+        <p class="muted">After payment, schedule your slot:</p>
+        <div style="min-width:320px;height:640px" class="calendly-inline-widget"
+             data-url="CALENDLY_URL"></div>
+        <script src="https://assets.calendly.com/assets/external/widget.js" async></script>
+      </div>
+    </section>
+
+    <section id="about">
+      <h3>About — Ayush</h3>
+      <p class="muted">I read charts, but mostly I listen. The Fifth House is my small project — five weekly private sessions where astrology is a mirror and you have an actual ear. Sessions are 30 minutes, ₹199, scheduled through the calendar above.</p>
+      <h4>Ethics & boundaries</h4>
+      <p class="muted">I am not a licensed therapist. If you need emergency help, please contact local services. If someone indicates suicidal intent, I will provide helpline contacts instead of proceeding.</p>
+    </section>
+
+    <section id="contact">
+      <h3>Contact</h3>
+      <p class="muted">Email: <a href="mailto:thefifthhouse@example.com"
+        style="color:#cfae6e">thefifthhouse@example.com</a></p>
+      <form onsubmit="contactSubmit(event)" style="margin-top:10px">
+        <label>Name</label>
+        <input id="cname" required />
+        <label>Email</label>
+        <input id="cemail" type="email" required />
+        <label>Message</label>
+        <textarea id="cmsg" rows="4" required></textarea>
+        <button class="btn" type="submit" style="margin-top:10px">Send</button>
+      </form>
+    </section>
+
+    <footer>© The Fifth House • Reflective listening project • Not therapy</footer>
+  </div>
+
+  <script>
+    function contactSubmit(e){
+      e.preventDefault();
+      const n=document.getElementById('cname').value.trim();
+      const eaddr=document.getElementById('cemail').value.trim();
+      const m=document.getElementById('cmsg').value.trim();
+      const mail=`mailto:thefifthhouse@example.com?subject=${encodeURIComponent('Message from '+n)}&body=${encodeURIComponent(m+'\\n\\nContact: '+eaddr)}`;
+      window.location.href=mail;
+    }
+    document.querySelectorAll('a[href^=\"#\"]').forEach(a=>{
+      a.addEventListener('click',ev=>{
+        const t=document.querySelector(a.getAttribute('href'));
+        if(t){ev.preventDefault();t.scrollIntoView({behavior:'smooth'});}
+      });
+    });
+  </script>
+</body>
+</html>
+
